@@ -18,15 +18,25 @@
 
 ## حذف یک کتاب
 
-	/book/{page id}
+	/book/{book id}
 	method: DELETE
 
 ## به روز کردن یک کتاب
 
-	/book/{page id}
+	/book/{book id}
 	method: POST
 
 ## گرفتن کتاب
 
-	/book/{page id}
+	/book/{book id}
 	method: GET
+
+## اضافه کردن صفحه
+
+	/book/{book id}/page/{page id}
+	method: POST
+
+## حذف کردن صفحه
+
+	/book/{book id}/page/{page id}
+	method: DELETE

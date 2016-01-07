@@ -8,7 +8,7 @@
 
 تمام فراخوانی‌ها با آدرس‌هایی به شکل زیر پیاده‌سازی می‌شوند:
 
-	{serveraddress}/api/{An API call}
+	{server address}/api/{An API call}
 	
 برای نمونه:
 
