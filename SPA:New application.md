@@ -44,13 +44,13 @@
 
 حال در پوشه مورد نظر یک پرونده به نام index.html ایجاد کنید و متن زیر را در آن رونوشت کنید:
 
-    <!DOCTYPE html>
-    <html>
-    <body>
-    <h1>My First Heading</h1>
-    <p>My first paragraph.</p>
-    </body>
-    </html>
+	<!DOCTYPE html>
+	<html>
+	<body>
+	<h1>My First Heading</h1>
+	<p>My first paragraph.</p>
+	</body>
+	</html>
 
 حال آدرس زیر را در صفحه کاوشگر خود باز کنید:
 
@@ -71,31 +71,31 @@
 
 توصییف در یک پرونده به نام spa.json ایجاد میشود. این توصیف برای این برنامه ما به صورت زیر خواهد بود:
 
-    {
-        "name": "example",
-        "version": "0.1.0",
-        "description": "Example SPA",
-        "license": "MIT",
-        "homepage": "http://dpq.co.ir",
-        "authors": [
-            "mostafa barmshory <mostafa.barmshory@dpq.co.ir>"
-        ],
-        "keywords": [
-            "Client",
-            "Web",
-            "Example"
-        ],
-        "view" : "/index.html",
-        "appcache" : "no",
-        "src" : [ ],
-        "resource" : [
-                "index.html"
-        ],
-        "logo" : { },
-        "link" : [],
-        "meta" : [],
-        "dependencies": {}
-    }
+	{
+		"name": "example",
+		"version": "0.1.0",
+		"description": "Example SPA",
+		"license": "MIT",
+		"homepage": "http://dpq.co.ir",
+		"authors": [
+		    "mostafa barmshory <mostafa.barmshory@dpq.co.ir>"
+		],
+		"keywords": [
+		    "Client",
+		    "Web",
+		    "Example"
+		],
+		"view" : "/index.html",
+		"appcache" : "no",
+		"src" : [ ],
+		"resource" : [
+		        "index.html"
+		],
+		"logo" : { },
+		"link" : [],
+		"meta" : [],
+		"dependencies": {}
+	}
 
 # پیاده سازی
 
@@ -119,85 +119,80 @@
 
 سرور این کار را به صورت خودکار انجام میدهد برای همین این وابستگیها را در تصوصیف برنامه قرار دهید:
 
+	"dependencies": {
+	    "angular":"~1.4.0",
+	    "angular-pluf":"~0.1.0"
+	}
 
-        "dependencies": {
-            "angular":"~1.4.0",
-            "angular-pluf":"~0.1.0"
-        }
-        
 حالا توی پرونده index.html دو خط زیر رو اضافه کنید:
 
-    <script type="text/javascript" src="lib/angular/angular.min.js"></script>
-    <script type="text/javascript" src="lib/angular-pluf/src/pluf.js"></script>
+	<script type="text/javascript" src="lib/angular/angular.min.js"></script>
+	<script type="text/javascript" src="lib/angular-pluf/src/pluf.js"></script>
 
 ### پیاده سازی
 
 حالا یک پرونده به نام module.js ایجاد کنید و کد زیر رو توش بنویسید:
 
-    'use strict';
-
-    var app = angular.module('app', ['pluf'])
-    //
-    .controller('MainController', function($scope, $usr) {
-    
-        $usr.session().then(function(user){
-            $scope.user = user;
-        });
-    });
+	'use strict';
+	var app = angular.module('app', ['pluf'])
+	//
+	.controller('MainController', function($scope, $usr) {
+	
+	    $usr.session().then(function(user){
+	        $scope.user = user;
+	    });
+	});
 
 صفحه اصلی رو به صورت زیر تغییر بدید:
 
-    <!DOCTYPE html>
-    <html>
-    <body ng-app="app" ng-controller="MainController">
-        <h1>My First Heading</h1>
-        <p>My first paragraph.</p>
+	<!DOCTYPE html>
+	<html>
+	<body ng-app="app" ng-controller="MainController">
+		<h1>My First Heading</h1>
+		<p>My first paragraph.</p>
+		<ul>
+			<li>{{user.login}}</li>
+			<li>{{user.first_name}}</li>
+			<li>{{user.email}}</li>
+		</ul>
+		<script type="text/javascript" src="lib/angular/angular.min.js"></script>
+		<script type="text/javascript" src="lib/angular-pluf/src/pluf.js"></script>
+		<script type="text/javascript" src="module.js"></script>
+	</body>
+	</html>
 
-        <ul>
-            <li>{{user.login}}</li>
-            <li>{{user.first_name}}</li>
-            <li>{{user.email}}</li>
-        </ul>
-
-        <script type="text/javascript" src="lib/angular/angular.min.js"></script>
-        <script type="text/javascript" src="lib/angular-pluf/src/pluf.js"></script>
-
-        <script type="text/javascript" src="module.js"></script>
-    </body>
-    </html>
-    
 در نهایت توصیف نرم افزار را هم به صورت زیر تغییر بدید:
 
-    {
-    "name": "example",
-    "version": "0.1.0",
-    "description": "Example SPA",
-    "license": "MIT",
-    "homepage": "http://dpq.co.ir",
-    "authors": [
-        "mostafa barmshory <mostafa.barmshory@dpq.co.ir>"
-    ],
-    "keywords": [
-        "Client",
-        "Web",
-        "Example"
-    ],
-    "view" : "/index.html",
-    "appcache" : "no",
-    "src" : [ 
-        "module.js"
-    ],
-    "resource" : [
-            "index.html"
-    ],
-    "logo" : { },
-    "link" : [],
-    "meta" : [],
-    "dependencies": {
-        "angular": "~1.4.0",
-        "angular-pluf":"~0.1.0"
-    }
-    }
+	{
+		"name": "example",
+		"version": "0.1.0",
+		"description": "Example SPA",
+		"license": "MIT",
+		"homepage": "http://dpq.co.ir",
+		"authors": [
+		    "mostafa barmshory <mostafa.barmshory@dpq.co.ir>"
+		],
+		"keywords": [
+		    "Client",
+		    "Web",
+		    "Example"
+		],
+		"view" : "/index.html",
+		"appcache" : "no",
+		"src" : [ 
+		    "module.js"
+		],
+		"resource" : [
+		        "index.html"
+		],
+		"logo" : { },
+		"link" : [],
+		"meta" : [],
+		"dependencies": {
+		    "angular": "~1.4.0",
+		    "angular-pluf":"~0.1.0"
+		}
+	}
 
 با این کار نرم افزار ایجاد شده و شما میتوانید اطلاعات کاربر جاری را روی صفحه نمایش دهید.
 

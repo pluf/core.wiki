@@ -3,7 +3,7 @@
 
 ## فهرست 
 
-	/lib/list
+	/lib/find
 	Method: GET
 	
 ## اضافه کردن
@@ -20,3 +20,9 @@
 
 	/lib/{lib id}
 	Method: DELETE
+
+## دانلود کردن
+
+	/lib/{lib id}/download
+	Method: DELETE
+	
