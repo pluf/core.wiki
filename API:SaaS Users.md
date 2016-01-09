@@ -11,7 +11,7 @@
 
 ## گرفتن مالک‌ها
 
-	/owners
+	/owner/find
 	Method : GET
 
 ## اضافه کردن مالک
@@ -28,7 +28,7 @@
 
 ## فهرست عضو‌ها
 
-	/members
+	/member/find
 	Method : GET
 
 ## اضافه کردن عضو
@@ -45,7 +45,7 @@
 
 ## فهرست معتبرها
 
-	/authorizeds
+	/authorized/find
 	Method : GET
 
 ## اضافه کردن فرد معتبر
