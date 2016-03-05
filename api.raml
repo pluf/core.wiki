@@ -1,0 +1,244 @@
+#%RAML 1.0
+title: Pluf REST API
+version: 0.1.0
+description: این پروتکل برای توسعه سیستم‌های ابری طراحی شده که در آنها نرم افزار به عنوان سرویس ارائه می‌شود.
+
+documentation:
+ - title: خانه
+   content: !include API:Home.md
+ - title: کاربران
+   content: !include API:User.md
+
+protocols: [ HTTP, HTTPS ]
+baseUri: https://{serverName}/api
+baseUriParameters:
+  serverName:
+    description: نام دامنه و یا IP سروری را تعیین می‌کند که این سرویس روی آن راه اندازی شده است.
+    type:
+      - string
+    default: develop.dpq.co.ir
+    example: example.ir
+mediaType: application/json
+
+types:
+  Exception:
+    type: object
+    properties:
+      code: number
+      message: string
+      developerMessage:
+        type: string
+        required: false
+  User:
+    type: object
+    properties:
+      firstname: string
+      lastname:  string
+      age:       number
+  PaginationParameter:
+    type: string
+    pattern: "[0-9|-]+"
+  PaginatedPage:
+    type: object
+    properties:
+      pageSize:
+        type: number
+        required: true
+      items:
+        type: object[]
+        required: false
+
+
+/wiki:
+  description: این دسته از واسطه‌ها برای کار با صفحه‌های ویکی و راهنمای سیستم است.
+  displayName: ویکی
+  /book:
+    /find:
+      displayName: Find
+      description: این فراخوانی برای فهرست کردن و جستجوی کتابها استفاده می‌شود. در صورتی که پارامتر جستجو نیز برای آن ارسال شود عمل جستجو روی خواهد داد در غیر این صورت تمام موجودیت‌ها فهرست خواهد شد.
+      get:
+        queryParameters:
+          _px_q:
+            description: متنی را تعیین می‌کند که برای جستجو استفاده می‌شود
+            type:        string
+            required:    false
+            example:     hello world
+          _px_fk:
+            description: Specify the amount of items that will be retrieved per page
+            type:        string
+            required:    false
+            example:     hellow world
+          _px_fv:
+            description: Specify the amount of items that will be retrieved per page
+            type:        string
+            required:    false
+            example:     hellow worldZ
+        responses:
+          200:
+            body:
+              type: PaginatedPage
+              description: نتیجه به صورت صفحه بندی شده است که در آن موجودیت‌ها کتاب هستند.
+          404:
+            body:
+              type: Exception
+              description: توضیحات مناسب برای خطای ایجاد شده.
+
+    /create:
+      displayName: Create
+      description: یک کتاب جدید را در سیستم ایجاد می‌کند.
+      post:
+        displayName: POST
+        description: تنها متدی که برای ان منبع در نظر گرفته شده است این حالت است که در آن یک کتاب جدید ایجاد می‌شود.
+        protocols:
+          - HTTP
+          - HTTPS
+        queryParameters:
+          title:
+            type:
+              - string
+            example: My Book
+            required: false
+    /{id}:
+      uriParameters:
+        id:
+          type: string
+          description: شناسه یک کتاب را تعیین می‌کند
+      get:
+        description: کتاب تعیین شده با شناسه را تعیین می‌کند.
+        protocols:
+          - HTTP
+          - HTTPS
+        displayName: گرفتن
+        responses:
+          200:
+            body:
+              application/json:
+                examples:
+                  simple:
+                    content: |
+                      {
+                        "id": "",
+                        "title": "about",
+                        "language": "en",
+                        "summary": "",
+                        "contentType": "text/plain",
+                        "content": "# About us\n\nThis is simple text file.",
+                        "creation_dtime": "2015-05-16 16:50:00",
+                        "modif_dtime": "2015-05-16 16:50:00"
+                      }
+                  complex:
+                    content: |
+                      {
+                        "id": "",
+                        "title": "about",
+                        "language": "en",
+                        "summary": "",
+                        "contentType": "text/plain",
+                        "content": "# About us\n\nThis is simple text file.",
+                        "creation_dtime": "2015-05-16 16:50:00",
+                        "modif_dtime": "2015-05-16 16:50:00"
+                      }
+
+      post:
+        description:
+        queryParameters:
+          title:
+            type:
+              - string
+          description:
+            type:
+              - string
+      delete:
+        displayName: Delete
+        description: یک کتاب را حذف می‌کند.
+      /pages:
+        displayName: صفحه‌های کتاب
+        description: این فراخوانی برای تعیین صفحه‌های یک کتاب به کار گرفته می‌شود.
+        get:
+      /page/{pageId}:
+        post:
+          displayName: Add page to book
+          description: |
+            این فراخوانی یک صفحه را به کی کتاب اضاهف می‌کنه.
+            هر صفحه تنها می‌تنواند در یک کتاب قرار گیرد بنابر این اگر صفحه‌ای از یک کتاب را به یک کتاب دیگر اضافه کنید، صفحه از کتاب اول حذف خواهد شد.‌
+          protocols:
+            - HTTP
+            - HTTPS
+        delete:
+  /page:
+    /find:
+      get:
+    /create:
+      post:
+    /{pageId}:
+      get:
+      delete:
+      post:
+
+/user:
+  /profile:
+    description: |
+      گرچه پروفایل کاربر در سایر سیستم‌ها قابل تعریف است و از یک سیستم به سیستم دیگر می‌تواند کاملا متفاوت باشد، اما در اینجا واسطه‌های مناسبی برای دستکاری پرفایل در نظر گرفته شده است تا برنامه‌های کاربری به صورت یکسان پیاده‌سازی شوند. در این بخش واسطه‌های در نظر گرفته شده برای پروفایل کاربری آورده شده است.
+      این فراخوانی وابسته به هیچ ملکی نیست و می‌تواند به صورت مستقل اجرا شود.
+    displayName: پروفایل کاربر
+    get:
+      displayName: دریافت
+      description: این فراخوانی برای دریافت اطلاعات پروفایل کاربری در نظر گرفته شده است.
+    post:
+      displayName: به روز کردن
+      description: کلید و مقدار پارامترهای پروفایل به کلاسی بستگی دارد که به عنوان پروفایل کاربر در نظر گرفته می‌شود. برای نمونه ممکن است در یک نرم‌افزار پرامترهای بسیار خاص در نظر گرفته شود در حالی که در سایر نرم‌افزارها وجود ندارد.
+  /find:
+    get:
+      description: |
+        این فراخوانی باید با متد GET به کار گرفته شود. این فراخوانی از مدل صفحه بندی استفاده
+        لیست خصوصیت‌های فیلتر کردن:
+
+        - administrator
+        - staff
+        - active
+
+        خصوصیت‌هایی که در جستجو به کار گرفته می‌شوند:
+
+        - login
+        - first_name
+        - last_name
+        - email
+
+        خصوصیت‌هایی که در مرتب سازی نتایج به کار گرفته می‌شوند عبارتند از:
+
+        - id
+        - login
+        - first_name
+        - last_name
+        - date_joined
+        - last_login
+      queryParameters:
+        _px_fk:
+          type:
+            - string
+  /{userId}:
+    get:
+      displayName: گرفتن کاربر
+      description: کسی که این واسط را فراخوانی می‌کند باید مدیر و یا کارمند سیستم باشد در غیر این صورت اجازه انجام این کار را ندارد. اما اگر شناسه به کار گرفته شده برای کاربر، شناسه خود کاربر باشد می‌تواند این کار را انجام دهد.
+    /profile:
+      get:
+      post:
+        displayName: به روز کردن
+        description: در صورتی که کاربر مورد نظر همان فراخوان کننده این تابع باشد این فراخوانی معادل با فراخوانی حساب کاربری در نظر گرفته می‌شود. سایر اطلاعاتی که در اینجا بیشتر از حالت حساب کاربری باشد نادیده گرفته می‌شود.
+        queryParameters:
+          email:
+          first_name:
+          last_name:
+          email:
+          password:
+          language:
+          timezone:
+          administrator:
+          staff:
+          active:
+
+    /desable:
+      post:
+    /enable:
+      post:
+/jayab:
