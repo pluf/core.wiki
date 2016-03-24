@@ -1,0 +1,26 @@
+#%RAML 1.0 ResourceType
+get:
+  description: کتاب تعیین شده با شناسه را تعیین می‌کند.
+  protocols:
+    - HTTP
+    - HTTPS
+  displayName: گرفتن
+  responses:
+    200:
+      body:
+        application/json:
+          examples:
+            simple:
+              content: !include ../examples/wiki/book.json
+post:
+  description:
+  queryParameters:
+    title:
+      type:
+        - string
+    description:
+      type:
+        - string
+delete:
+  displayName: Delete
+  description: یک کتاب را حذف می‌کند.

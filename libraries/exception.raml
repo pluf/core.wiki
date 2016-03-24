@@ -1,0 +1,14 @@
+#%RAML 1.0 Library
+usage: نمونه
+displayName: استثنا‌ها
+description: توی این کتابخانه ساختارهایی که برای انتقال استثنا از سرور به کاربرها استفاده می‌شود تشریح شده است.
+types:
+  Exception:
+    type: object
+    properties:
+      pageSize:
+        type: number
+        required: true
+      items:
+        type: object[]
+        required: false

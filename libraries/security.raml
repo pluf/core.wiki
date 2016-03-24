@@ -1,0 +1,85 @@
+#%RAML 1.0 Library
+usage: نمونه
+types:
+  User:
+    type: object
+    properties:
+      firstname: string
+      lastname:  string
+      age:       number
+
+  UserProfile:
+    type: object
+    properties:
+      phone: string
+      age: number
+
+securitySchemes:
+  basic: !include ../securitySchemes/basic.raml
+  ps: !include ../securitySchemes/ps.raml
+
+resourceTypes:
+  User:
+  UserNew:
+  UserCollection:
+    get:
+      description: |
+        این فراخوانی باید با متد GET به کار گرفته شود. این فراخوانی از مدل صفحه بندی استفاده
+        لیست خصوصیت‌های فیلتر کردن:
+
+        - administrator
+        - staff
+        - active
+
+        خصوصیت‌هایی که در جستجو به کار گرفته می‌شوند:
+
+        - login
+        - first_name
+        - last_name
+        - email
+
+        خصوصیت‌هایی که در مرتب سازی نتایج به کار گرفته می‌شوند عبارتند از:
+
+        - id
+        - login
+        - first_name
+        - last_name
+        - date_joined
+        - last_login
+      queryParameters:
+        _px_fk:
+          type:
+            - string
+  UserProfile:
+    description: گرچه پروفایل کاربر در سایر سیستم‌ها قابل تعریف است و از یک سیستم به سیستم دیگر می‌تواند کاملا متفاوت باشد، اما در اینجا واسطه‌های مناسبی برای دستکاری پرفایل در نظر گرفته شده است تا برنامه‌های کاربری به صورت یکسان پیاده‌سازی شوند. در این بخش واسطه‌های در نظر گرفته شده برای پروفایل کاربری آورده شده است.
+      این فراخوانی وابسته به هیچ ملکی نیست و می‌تواند به صورت مستقل اجرا شود.
+    displayName: پروفایل کاربر
+    get:
+      displayName: دریافت
+      description: این فراخوانی برای دریافت اطلاعات پروفایل کاربری در نظر گرفته شده است.
+    post:
+      displayName: به روز کردن
+      description: کلید و مقدار پارامترهای پروفایل به کلاسی بستگی دارد که به عنوان پروفایل کاربر در نظر گرفته می‌شود. برای نمونه ممکن است در یک نرم‌افزار پرامترهای بسیار خاص در نظر گرفته شود در حالی که در سایر نرم‌افزارها وجود ندارد.
+
+  UserLogin:
+    displayName: ورود کاربر
+    description: این فراخوانی برای ورود به سیستم در نظر گرفته شده است.
+    securedBy: basic
+    post:
+      headers:
+        Content-Type:
+          type:
+            - string
+          default: application/x-www-form-urlencoded
+          example: application/x-www-form-urlencoded
+      body:
+        application/x-www-form-urlencoded:
+          type: string
+          default:
+        application/json:
+          type: string
+          default: {}
+  UserLogout:
+    
+  Group:
+  Permission:
