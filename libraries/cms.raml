@@ -1,0 +1,100 @@
+#%RAML 1.0 Library
+displayName: مدیریت محتوی
+usage: مدیریت محتوی و سایت‌هایی با ساختار پویا
+description: این بسته برای مدیریت محتوی ایجاد شده است. منابعی که در این بسته ارائه شده برای ایجاد یک سایت پویا کاربرد دارد از این رو می‌توان در توسعه سایت‌های پویا نیز از این بسته استفاده کرد.
+resourceTypes:
+  Page:
+    displayName: صفحه
+    description: صفحه تنها اطلاعات کلی مانند تاریخ ثبت را نمایش می‌دهد.
+    usage: مدیریت صفحه‌ها
+    get:
+      displayName: اطلاعات صفحه
+      description: تمام اطلاعات صفحه همراه با محتوی آن را در اختیار می‌گذارد
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include ../examples/saascms/page.json
+              default: !include ../examples/saascms/page-default.json
+              description: کل ساختار داده‌ای در قالب json ایجاد می شود.
+        404:
+          body:
+            application/json:
+              description: اطلاعات خطای تولید شده
+              displayName: صفحه وجود
+    post:
+      displayName: به روز کردن صفحه
+      description: از این فراخوانی برای باونویسی کامل صفحه استفاده می‌شود.
+      queryParameters:
+        title:
+          type: string
+          required: false
+          example: Title
+        subtitle:
+          type: string
+          required: false
+          example: Subtitle
+        description:
+          type: string
+          required: false
+          example: This is a simple page.
+      responses:
+        200:
+          body:
+            application/json:
+              example: !include ../examples/saascms/page.json
+              displayName: صفحه جدید
+              description: آخرین به روز رسانی ایجاد شده در صفحه را به عنوان خروجی ایجاد می‌کند.
+        404:
+          description: جزئیات خطای ایجاد شده.
+          body:
+    delete:
+      displayName: حذف صفحه
+      description: صفحه و محتوی معادل با آن را حذف می‌کند.
+      responses:
+        200:
+          body:
+            application/json:
+              description: اخرین اصلاحات ایحاد شده.
+  PageContent:
+    displayName: محتوی صفحه
+    usage: نمایش صفحه را ایجاد می‌کند
+    description: متن اصلی هر صفحه را تعیین می‌کند. این متن ساختار خاصی ندارد و بسته به اینکه چه ابزاری برای نمایش استفاده می‌شود ساختار به خصوصی را خواهد داشت.
+    get:
+      displayName: گرفتن محتوی
+      body:
+        application/json:
+          displayName: محتوی
+          description: محتوی صفحه در بدنه جواب به صورت یک متن ساده قرار می‌گیرد.
+          example: !include ../examples/saascms/page-content.json
+    post:
+      displayName: به روز کردن محتوی
+      description: کل محتوی رو با محتوای جدید جایگزین می‌کنه
+      body:
+        application/json:
+          displayName: محتوی
+          description: محتوی صفحه در بدنه جواب به صورت یک متن ساده قرار می‌گیرد.
+          example: !include ../examples/saascms/page-content.json
+      responses:
+        200:
+          description: صفحه مورد نظر به روز رسانی شده است
+        404:
+          description: صفحه مورد نظر وجود ندارد
+    delete:
+      displayName: حذف محتوی
+      description: کل محتوی را حذف می‌کنه
+      responses:
+        200:
+          description: محتوی با موفقیت حذف شده است
+        404:
+          description: صفحه مورد نظر موجود نیست
+  PageCollection:
+    get:
+      description: معمولا به عنوان نتایج جستجو استفاده می‌شود.
+  PageNew:
+  PageDefault:
+
+  Menu:
+  MenuCollection:
+  MenuNew:
+  MenuDefault:

@@ -1,12 +1,13 @@
 #%RAML 1.0
 title: Pluf REST API
-version: 0.1.0
+version: 0.2.0
 description: !include documentation/api.md
 documentation:
  - title: خانه
    content: !include Home.md
  - title: کاربران
    content: !include documentation/api/user.md
+
 securitySchemes:
   basic: !include securitySchemes/basic.raml
   ps: !include securitySchemes/ps.raml
@@ -25,7 +26,10 @@ uses:
   pagination: !include libraries/pagination.raml
   exception: !include libraries/exception.raml
   security: !include libraries/security.raml
+  cms: !include libraries/cms.raml
+
 resourceTypes:
+  Module: !include resourceTypes/module.raml
   WikiBook : !include resourceTypes/wikiBook.raml
   WikiBookCollection: !include resourceTypes/wikiBookCollection.raml
   WikiBookCreate: !include resourceTypes/wikiBookCollection.raml
@@ -33,6 +37,7 @@ resourceTypes:
   WikiPage: !include resourceTypes/wikiPage.raml
   WikiPageCollection: !include resourceTypes/wikiPageCollection.raml
   WikiPageCreate: !include resourceTypes/wikiPageCreate.raml
+
 traits:
   - paginationParameter : !include traits/paged.raml
 ################################################################################
@@ -76,6 +81,7 @@ traits:
 #                                                                              #
 ################################################################################
 /user:
+  type: Module
   /login:
     type: security.UserLogin
   /logout:
@@ -99,16 +105,79 @@ traits:
       post:
 
 ################################################################################
-#                                                                              #
+#                                      SaaS                                    #
 ################################################################################
-/jayab:
+/saas:
+  type: Module
+  /find:
+  /users:
+  /new:
+  /curent:
+  /{id}:
+
+  /{group}/find:
+  /{group}/{id}:
+
+  /config:
+    /new:
+    /find:
+    /byName/{name}:
+
+  /resource:
+    /new:
+    /find:
+    /{id}:
+      /download:
+
+  /lib:
+    /new:
+    /find:
+    /{id}:
+      /download:
+
+  /spa:
+    /{id}:
+    /detail:
+
 
 ################################################################################
-#                                                                              #
+#                                      SaaS                                    #
 ################################################################################
-/finance:
+/saaskm:
+  type: Module
+  /label:
+  /category:
 
 ################################################################################
-#                                                                              #
+#                                  SaaS CMS                                    #
 ################################################################################
-/inbox:
+/saascms:
+  type: Module
+  /page:
+    type: cms.PageDefault
+    /content:
+      type: cms.PageContent
+    /new:
+      type: cms.Page
+    /find:
+      type: cms.PageCollection
+    /{id}:
+      type: cms.Page
+      /content:
+        type: cms.PageContent
+  /menu:
+    type: cms.MenuDefault
+    /new:
+      type: cms.MenuNew
+    /find:
+      type: cms.MenuCollection
+    /{id}:
+      type: cms.Menu
+
+################################################################################
+#                                      SaaS                                    #
+################################################################################
+/saascwiki:
+  type: Module
+  /book:
+  /page:
