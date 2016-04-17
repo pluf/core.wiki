@@ -26,6 +26,7 @@ uses:
   exception: !include libraries/exception.raml
   security: !include libraries/security.raml
   cms: !include libraries/cms.raml
+  newspaper: !include libraries/newspaper.raml
 
 resourceTypes:
   Module: !include resourceTypes/module.raml
@@ -145,7 +146,7 @@ traits:
 
 
 ################################################################################
-#                                      SaaS                                    #
+#                                   SaaS KM                                    #
 ################################################################################
 /saaskm:
   type: Module
@@ -158,36 +159,62 @@ traits:
 /saascms:
   /content:
     /new:
-      post:
+      type: cms.contentNew
+      displayName:
+      description:
     /find:
-      get:
+      type: cms.contentList
+      displayName:
+      description:
     /{id}:
-      get:
-      post:
-      delete:
+      type: cms.content
+      displayName:
+      description:
       /download:
-        get:
+        type: cms.contentDownload
+        displayName:
+        description:
+
   /page:
     /new:
-      post:
+      type: cms.pageNew
+      displayName:
+      description:
     /find:
-      get:
+      type: cms.pageList
+      displayName:
+      description:
     /{name}:
-      get:
-      post:
-      delete:
+      type: cms.page
+      displayName:
+      description:
       /content:
+        type: cms.pageContent
         get:
         post:
+
   /report:
-    displayName:
-    get:
-      displayName: لیست گزارش‌ها
-      description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
+    type: cms.reportType
+    displayName: لیست گزارش‌ها
+    description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
     /{type}:
-      get:
+      type: cms.reportType
+      displayName:
+      description: 
+
 ################################################################################
-#                                      SaaS                                    #
+#                                SaaS Newspaper                                #
+################################################################################
+/follower:
+  displayName: دنبال‌کننده
+  type: Module
+  /new:
+    type: newspaper.followerNew
+    displayName: ایجاد دنبال‌کننده جدید
+    description: یک دنبال‌کننده جدید را ایجاد می‌کند
+
+################################################################################
+#                                  SaaS Wiki                                   #
 ################################################################################
 /saascwiki:
   type: Module
