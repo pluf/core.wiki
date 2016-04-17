@@ -91,10 +91,188 @@ resourceTypes:
   PageCollection:
     get:
       description: معمولا به عنوان نتایج جستجو استفاده می‌شود.
+      queryParameters:
+        _px_q:
+          type: string
+          required: false
+        _px_p:
+          type: integer
+          required: false
+        _px_ps:
+          type: integer
+          required: false
+        _px_fk:
+          type: string
+          required: false
+        _px_fv:
+          type: string
+          required: false
+        _px_sk:
+          type: string
+          required: false
+        _px_so:
+          type: string
+          required: false
   PageNew:
-  PageDefault:
+    post:
+      headers:
+        Content-Type:
+          type: string
+          default: application/x-www-form-urlencoded
+          example: application/x-www-form-urlencoded
+      body:
+        application/x-www-form-urlencoded:
+          properties:
+            title:
+              type: string
+              required: false
+              displayName: عنوان صفحه
+              description: عنوان صفحه معمولا بالای آن نمایش داده می‌شود
+            subtitle:
+              type: string
+              required: false
+              displayName: زیر عنوان صفحه
+              description: زیر عنوان صفحه به صورت جزئی‌تر موضوع صفحه را تعیین می‌کند.
+            description:
+              type: string
+              required: false
+              displayName: توضیحات
+              description: یک خلاصه کوتا از کل صفحه را تعیین می‌کند.
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: صفحه جدید
+              description: اطلاعات کلی صفحه جدید به عنوان نتیجه برگردانده می‌شود
 
   Menu:
+    displayName: منو
+    usage: مدیریت منوها
+    description: منو در حقیقت یک نوع محتوی خاص است که به عنوان فهرستی درختی از عمل‌ها در نظر گرفته می شود. از انجا که این محتوی کاربرد زادی دارد آن را به صورت یک منبع مستقل در سیستم در نظر گرفته‌ایم.
+    get:
+      displayName: اطلاعات کلی
+      description: اطلاعات کلی به صورت یک شئی json است که شامل تمام اطلاعات مانند عنوان و تاریخ به روز رسانی است.
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اطلاعات منو
+              description: ساختار اطلاعاتی منو
+              example: !include ../examples/saascms/menu.json
+    post:
+      displayName: به روز کردن
+      description: اطلاعات کلی را به روز می‌کند
+      headers:
+        Content-Type:
+          type: string
+          default: application/x-www-form-urlencoded
+          example: application/x-www-form-urlencoded
+      body:
+        application/x-www-form-urlencoded:
+          properties:
+            title:
+              type: string
+              required: false
+            description:
+              type: string
+              required: false
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اطلاعات جدید
+    delete:
+      displayName: حذف
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اخرین اطلاعات
+        404:
+          description: منو وجود نداشته است
+          body:
+            application/json:
+              displayName: خطای ایجاد شده
+  MenuContent:
+    get:
+      displayName: گرفتن محتوی
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: بدنه منو
+        400:
+          description: محتوی منو وجود ندارد
+          body:
+            application/json:
+              displayName: خطای ایجاد شده
+    post:
+      displayName: به روز کردن
+      body:
+        application/json:
+          displayName: بدنه جدید منو
+          example: !include ../examples/saascms/menu-content.json
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: محتوی جدید
+        400:
+          body:
+            application/json:
+              displayName: خطای ایجاد شده
+    delete:
+      displayName: حذف محتوی
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: محتوی قدیمی
   MenuCollection:
+    displayName: فهرست منو
+    get:
+      displayName: نتیجه جستجو
+      queryParameters:
+          _px_q:
+            type: string
+            required: false
+          _px_p:
+            type: integer
+            required: false
+          _px_ps:
+            type: integer
+            required: false
+          _px_fk:
+            type: string
+            required: false
+          _px_fv:
+            type: string
+            required: false
+          _px_sk:
+            type: string
+            required: false
+          _px_so:
+            type: string
+            required: false
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: فهرست صفحه بندی شده منو
   MenuNew:
-  MenuDefault:
+    post:
+      displayName: ایجاد
+      headers:
+        Content-Type:
+          type: string
+          default: application/x-www-form-urlencoded
+          example: application/x-www-form-urlencoded
+      body:
+        application/x-www-form-urlencoded:
+          properties:
+            name:
+              type: string
+              required: false
+            description:
+              type: string
+              required: false

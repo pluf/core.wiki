@@ -1,36 +1,7 @@
 {
   "id":1,
-  "title":"Menu title",
-  "tooltip":"This is an example menu",
-  "type" : "menu",
+  "title":"main",
+  "tooltip":"Main system menu",
   "creation_dtime": "2015-05-16 16:50:00",
-  "modif_dtime": "2015-05-16 16:50:00",
-
-  "menu" : [
-    {
-      "title":"Link",
-      "tooltip":"Link to external resource",
-      "type":"link",
-      "link":"http://dpq.co.ir"
-    },{
-      "title":"page",
-      "tooltip":"Link to cms page",
-      "type":"page",
-      "pageId":1363
-    },{
-      "title":"menu",
-      "tooltip":"sub menu",
-      "type":"menu",
-      "menu":[
-        {
-          "title":"Link",
-          "tooltip":"Link to external resource",
-          "type":"link",
-          "link":"http://dpq.co.ir"
-        },{
-          "type":"seperator"
-        }
-      ]
-    }
-  ]
+  "modif_dtime": "2015-05-16 16:50:00"
 }

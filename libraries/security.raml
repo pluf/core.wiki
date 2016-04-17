@@ -20,32 +20,18 @@ securitySchemes:
 
 resourceTypes:
   User:
+    get:
+      displayName: گرفتن اطلاعات حساب
+    post:
+      displayName: به روز کردن حساب
+    delete:
+      displayName: حذف حساب
   UserNew:
+    displayName: ایجاد حساب
+    description: از این فراخوانی برای ثبت یک کاربر جدید در سیستم استفاده می‌شود.
   UserCollection:
     get:
-      description: |
-        این فراخوانی باید با متد GET به کار گرفته شود. این فراخوانی از مدل صفحه بندی استفاده
-        لیست خصوصیت‌های فیلتر کردن:
-
-        - administrator
-        - staff
-        - active
-
-        خصوصیت‌هایی که در جستجو به کار گرفته می‌شوند:
-
-        - login
-        - first_name
-        - last_name
-        - email
-
-        خصوصیت‌هایی که در مرتب سازی نتایج به کار گرفته می‌شوند عبارتند از:
-
-        - id
-        - login
-        - first_name
-        - last_name
-        - date_joined
-        - last_login
+      description: !include ../documentation/api/user.md
       queryParameters:
         _px_fk:
           type:
@@ -68,16 +54,25 @@ resourceTypes:
     post:
       headers:
         Content-Type:
-          type:
-            - string
+          type: string
           default: application/x-www-form-urlencoded
           example: application/x-www-form-urlencoded
       body:
         application/x-www-form-urlencoded:
-          type: string
-          example: login=admin&password=admin
-        application/json:
-          type: string
+          properties:
+            login:
+              type: string
+              required: true
+            password:
+              type: string
+              required: true
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اطلاعات کاربر
+              description: به عنوان نتیجه اطلاعات کاربر برگردانده می‌شود.
+
   UserLogout:
 
   Group:

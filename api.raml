@@ -7,7 +7,6 @@ documentation:
    content: !include Home.md
  - title: کاربران
    content: !include documentation/api/user.md
-
 securitySchemes:
   basic: !include securitySchemes/basic.raml
   ps: !include securitySchemes/ps.raml
@@ -82,28 +81,39 @@ traits:
 ################################################################################
 /user:
   type: Module
+  displayName: کاربران
+  description: این منبع و تمام منابعی که در این مسیر قرار دارد برای مدیریت کاربران و سطح دسترسی‌ها در نظر گرفته شده است.
   /login:
     type: security.UserLogin
+    displayName: ورود
+    description: این منبع برای احراز اصالت و ورود به سیستم در نظر گرفته شده است.
   /logout:
     type: security.UserLogout
+    displayName: خروج
+    description: امکان خروج از سیستم را برای کاربران فراهم می‌کند.
   /new:
     type: security.UserNew
     securedBy: basic
+    displayName: ثبت نام
+    description: این فراخوانی برای ثبت نام یک کاربر در نظر گرفته شده است.
   /profile:
     type: security.UserProfile
+    displayName: پروفایل کاربر
+    description: این منبع دسترسی به پروفایل کاربر را فراهم می‌کند.
   /find:
     type: security.UserCollection
+    displayName: جستجوی کاربران
+    description: این منبع برای جستجو و فهرست کردن کاربران در نظر گرفته شده است.
   /account:
     type: security.User
   /{userId}:
     type: security.User
+    displayName: مدیریت کاربر
+    description: با استفاده از این فراخوانی می‌توان اطلاعات یک کاربر را مدیریت کرد. در صورتی که کاربر مجوز لازم برای دستکاری سایر کاربران را داشته باشد این کار ممکن است.
     /profile:
       type: security.UserProfile
-    /desable:
-      post:
-    /enable:
-      post:
-
+      displayName: پروفایل کاربر
+      description: این فراخوانی برای دستکاری پروفایل کاربر است. هدف اصلی برای این منبع دستکاری پروفایل سایر کاربران است که در صورت وجود مجوز فراخوانی ممکن خواهد بود.ط
 ################################################################################
 #                                      SaaS                                    #
 ################################################################################
@@ -122,12 +132,6 @@ traits:
     /new:
     /find:
     /byName/{name}:
-
-  /resource:
-    /new:
-    /find:
-    /{id}:
-      /download:
 
   /lib:
     /new:
@@ -152,28 +156,36 @@ traits:
 #                                  SaaS CMS                                    #
 ################################################################################
 /saascms:
-  type: Module
+  /content:
+    /new:
+      post:
+    /find:
+      get:
+    /{id}:
+      get:
+      post:
+      delete:
+      /download:
+        get:
   /page:
-    type: cms.PageDefault
-    /content:
-      type: cms.PageContent
     /new:
-      type: cms.Page
+      post:
     /find:
-      type: cms.PageCollection
-    /{id}:
-      type: cms.Page
+      get:
+    /{name}:
+      get:
+      post:
+      delete:
       /content:
-        type: cms.PageContent
-  /menu:
-    type: cms.MenuDefault
-    /new:
-      type: cms.MenuNew
-    /find:
-      type: cms.MenuCollection
-    /{id}:
-      type: cms.Menu
-
+        get:
+        post:
+  /report:
+    displayName:
+    get:
+      displayName: لیست گزارش‌ها
+      description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
+    /{type}:
+      get:
 ################################################################################
 #                                      SaaS                                    #
 ################################################################################

@@ -1,0 +1,30 @@
+{
+  "type" : "menu",
+  "menu" : [
+    {
+      "title":"Link",
+      "tooltip":"Link to external resource",
+      "type":"link",
+      "link":"http://dpq.co.ir"
+    },{
+      "title":"page",
+      "tooltip":"Link to cms page",
+      "type":"page",
+      "pageId":1363
+    },{
+      "title":"menu",
+      "tooltip":"sub menu",
+      "type":"menu",
+      "menu":[
+        {
+          "title":"Link",
+          "tooltip":"Link to external resource",
+          "type":"link",
+          "link":"http://dpq.co.ir"
+        },{
+          "type":"seperator"
+        }
+      ]
+    }
+  ]
+}
