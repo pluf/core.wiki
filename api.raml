@@ -194,13 +194,13 @@ traits:
         post:
 
   /report:
-    type: cms.reportType
+    type: cms.reportList
     displayName: لیست گزارش‌ها
-    description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
+    description: یک فهرست از انواع گزارش گیری ارائه می‌کند
     /{type}:
-      type: cms.reportType
-      displayName:
-      description: 
+      type: cms.report
+      displayName: گزارش
+      description: گزارش با نوع تعیین شده را به صورت جیسون برمی‌گرداند
 
 ################################################################################
 #                                SaaS Newspaper                                #

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<XMI verified="false" xmi.version="1.2" timestamp="2016-04-17T23:36:37" xmlns:UML="http://schema.omg.org/spec/UML/1.3">
+<XMI verified="false" xmi.version="1.2" timestamp="2016-04-18T09:29:57" xmlns:UML="http://schema.omg.org/spec/UML/1.3">
  <XMI.header>
   <XMI.documentation>
    <XMI.exporter>umbrello uml modeller http://umbrello.kde.org</XMI.exporter>
@@ -352,8 +352,8 @@
          <UML:Classifier.feature>
           <UML:Attribute visibility="private" isSpecification="false" xmi.id="yuJwsbQWzA01" type="QECa99qvy9Pl" name="id"/>
           <UML:Attribute visibility="public" isSpecification="false" xmi.id="WnNKbw7B8mnG" type="hzyC3OK06wCr" name="title"/>
-          <UML:Attribute visibility="private" isSpecification="false" xmi.id="Zp4GvoOl5896" type="hzyC3OK06wCr" name="mime_type"/>
           <UML:Attribute visibility="public" isSpecification="false" xmi.id="K3tNkgK56l2J" type="hzyC3OK06wCr" name="description"/>
+          <UML:Attribute visibility="private" isSpecification="false" xmi.id="Zp4GvoOl5896" type="hzyC3OK06wCr" name="mime_type"/>
           <UML:Attribute visibility="private" isSpecification="false" xmi.id="WF6WP6XwuZCn" type="hzyC3OK06wCr" name="file_name"/>
           <UML:Attribute visibility="private" isSpecification="false" xmi.id="NYYRefVDY9xX" type="hzyC3OK06wCr" name="file_path"/>
           <UML:Attribute visibility="private" isSpecification="false" xmi.id="xbSeZJC5YJZv" type="QECa99qvy9Pl" name="file_size"/>

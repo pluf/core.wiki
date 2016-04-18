@@ -15,33 +15,20 @@ resourceTypes:
               example: !include ../examples/saascms/content.json
     post:
       queryParameters:
+        file:
+          type: object
+          required: false
         title:
           type: string
           required: false
-        mime_type:
-          type: string
-          required: false
-          example: text/markdown
         description:
           type: string
-          required: false
-        file_name:
-          type: string
-          required: false
-        file_path:
-          type: string
-          required: false
-        file_size:
-          type: integer
-          required: false
-        downloads:
-          type: integer
           required: false
       responses:
         200:
           body:
             application/json:
-              displayName: اطلاعات محتوا به‌روزرسانی شد
+              displayName: محتوا به‌روزرسانی شد
               description: اطلاعات و همچنین متن محتوا را به‌روزرسانی می‌کند و اطلاعات محتوا را پس از بروزرسانی برمی‌گرداند
               example: !include ../examples/saascms/content.json
     delete:
@@ -54,33 +41,20 @@ resourceTypes:
   contentNew:
     post:
       queryParameters:
+        file:
+          type: object
+          required: true
         title:
           type: string
-          required: true
-        mime_type:
-          type: string
-          required: true
-          example: text/markdown
+          required: false
         description:
           type: string
           required: false
-        file_name:
-          type: string
-          required: true
-        file_path:
-          type: string
-          required: true
-        file_size:
-          type: integer
-          required: true
-        downloads:
-          type: integer
-          required: true
       responses:
         200:
           body:
             application/json:
-              displayName: محتوای ایجاد شد
+              displayName: محتوا ایجاد شد
               description: محتوای جدید را ایجاد کرده و اطلاعات آن را به صورت جیسون برمی گرداند
               example: !include ../examples/saascms/content.json
   contentList:
@@ -115,8 +89,8 @@ resourceTypes:
               description: فهرستی از محتواهای موجود را به صورت لیست صفحه‌بندی شده در قالب جیسون برمی‌گرداند
   contentDownload:
     get:
-      displayName: ???
-      description: ???
+      displayName: دانلود محتوا
+      description: فایل مربوط به محتوا را برمی‌گرداند
 
   page:
     get:
@@ -164,11 +138,6 @@ resourceTypes:
           required: true
           example: 1
           description:
-        tenant:
-          type: integer
-          required: true
-          example: 1
-          description: شناسه tenant که صفحه به آن اختصاص دارد
       responses:
         200:
           body:
@@ -213,7 +182,17 @@ resourceTypes:
 
   report:
     get:
-      displayName: لیست گزارش‌ها
-      description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
-  reportType:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: گزارش
+              description: گزارش با نوع تعیین شده را برمی‌گرداند
+  reportList:
     get:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: لیست گزارش‌ها
+              description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند
