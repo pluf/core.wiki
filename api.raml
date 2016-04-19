@@ -184,15 +184,14 @@ traits:
       type: cms.pageList
       displayName:
       description:
-    /{name}:
+    /{id}:
       type: cms.page
       displayName:
       description:
-      /content:
-        type: cms.pageContent
-        get:
-        post:
-
+    /{name}:
+      type: cms.pageContent
+      displayName:
+      description: 
   /report:
     type: cms.reportList
     displayName: لیست گزارش‌ها
