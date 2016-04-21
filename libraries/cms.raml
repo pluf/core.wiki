@@ -24,6 +24,12 @@ resourceTypes:
         description:
           type: string
           required: false
+        mime_type:
+          type: string
+          required: false
+        file_name:
+          type: string
+          required: false
       responses:
         200:
           body:
@@ -43,11 +49,17 @@ resourceTypes:
       queryParameters:
         file:
           type: object
-          required: true
+          required: false
         title:
           type: string
           required: false
         description:
+          type: string
+          required: false
+        mime_type:
+          type: string
+          required: false
+        file_name:
           type: string
           required: false
       responses:
@@ -55,7 +67,11 @@ resourceTypes:
           body:
             application/json:
               displayName: محتوا ایجاد شد
-              description: محتوای جدید را ایجاد کرده و اطلاعات آن را به صورت جیسون برمی گرداند
+              description: |
+                محتوای جدید را ایجاد کرده و اطلاعات آن را به صورت جیسون برمی گرداند
+                در صورتی که فایل داده شود، mime_type و file_name از روی فایل استخراج می‌شود.
+                در صورتی که هم فایل و هم این دو خصوصیت داده شده باشد، بسته به پیاده‌سازی ممکن است این دو خصوصیت توسط سرور override شود. یا اینکه مقادیر موجود
+                در درخواست در نظر گرفته شود.
               example: !include ../examples/saascms/content.json
   contentList:
     get:
@@ -91,6 +107,18 @@ resourceTypes:
     get:
       displayName: دانلود محتوا
       description: فایل مربوط به محتوا را برمی‌گرداند
+    post:
+      queryParameters:
+        data:
+          type: object
+          required: true
+          description: محتوایی که باید در فایل مربوطه به این کانتنت جایگزین شود
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: محتوا ذخیره شد
+              description: داده باینری داده شده را در فایل مربوط به محتوا ذخیره می‌کند و ساختار محتوا را بهص روت جیسنو برمی گرداند
 
   page:
     get:
@@ -176,11 +204,6 @@ resourceTypes:
               displayName:
               description:
               example: !include ../examples/saascms/page-list.json
-  pageContent:
-    get:
-      description: فایل کانتنت مربوط به صفحه را برای دانلود می‌فرستد
-    post:
-      description: فایل مربوط به کانتنت صفحه تعیین شده را به روزرسانی می‌کند
 
   report:
     get:
