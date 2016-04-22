@@ -108,11 +108,16 @@ resourceTypes:
       displayName: دانلود محتوا
       description: فایل مربوط به محتوا را برمی‌گرداند
     post:
+      description: در این درخواست یا باید data ارسال شود یا فایل. در صورتی که هر دو ارسال شود فایل جایگزین محتوای قبلی می‌شود
       queryParameters:
         data:
           type: object
-          required: true
+          required: false
           description: محتوایی که باید در فایل مربوطه به این کانتنت جایگزین شود
+        file:
+          type: object
+          required: false
+          description: فایلی که باید جایگزین فایل مربوط به محتوای مورد نظر شود
       responses:
         200:
           body:
