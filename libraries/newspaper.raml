@@ -6,7 +6,11 @@ resourceTypes:
   followerNew:
     post:
       queryParameters:
-        email:
+        type:
+          type: string
+          required: true
+          example: email
+        address:
           type: string
           required: true
           example: example@digidoki.com
