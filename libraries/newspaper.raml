@@ -1,0 +1,24 @@
+#%RAML 1.0 Library
+usage: یک ساختار کلی برای روزنامه‌های دیجیتال ایجاد می‌کند.
+displayName: روزنامه
+description: این کتابخونه ساختارهای مورد نیاز برای یک روزنامه دیجیتال رو ارائه می‌کنه.
+types:
+  Follower:
+    type: object
+    properties:
+      type: string
+      address: string
+resourceTypes:
+  Follower:
+    description: یه آدرس رو تعیین  می‌که که در صورتی که یه پیام جدید در روزنامه ایجاد شد براش ارسال بشه.
+    displayName: دنبالگر
+    post:
+      queryParameters:
+        type:
+          type: string
+          example: email
+          displayName: نوع دنبال کننده
+        address:
+          type: string
+          example: mostafa.barmshory@dpq.co.ir
+          displayName: آدرس دنبال کننده
