@@ -3,235 +3,78 @@ displayName: مدیریت محتوی
 usage: مدیریت محتوی و سایت‌هایی با ساختار پویا
 description: این بسته برای مدیریت محتوی ایجاد شده است. منابعی که در این بسته ارائه شده برای ایجاد یک سایت پویا کاربرد دارد از این رو می‌توان در توسعه سایت‌های پویا نیز از این بسته استفاده کرد.
 resourceTypes:
-  Page:
-    displayName: صفحه
-    description: صفحه تنها اطلاعات کلی مانند تاریخ ثبت را نمایش می‌دهد.
-    usage: مدیریت صفحه‌ها
+
+  content:
     get:
-      displayName: اطلاعات صفحه
-      description: تمام اطلاعات صفحه همراه با محتوی آن را در اختیار می‌گذارد
       responses:
         200:
           body:
             application/json:
-              example: !include ../examples/saascms/page.json
-              default: !include ../examples/saascms/page-default.json
-              description: کل ساختار داده‌ای در قالب json ایجاد می شود.
-        404:
-          body:
-            application/json:
-              description: اطلاعات خطای تولید شده
-              displayName: صفحه وجود
+              displayName: اطلاعات مربوط به محتوی
+              description: اطلاعات محتوا (از جمله متن آن) را به صورت جیسون برمی‌گرداند
+              example: !include ../examples/saascms/content.json
     post:
-      displayName: به روز کردن صفحه
-      description: از این فراخوانی برای باونویسی کامل صفحه استفاده می‌شود.
       queryParameters:
+        file:
+          type: object
+          required: false
         title:
           type: string
           required: false
-          example: Title
-        subtitle:
-          type: string
-          required: false
-          example: Subtitle
         description:
           type: string
           required: false
-          example: This is a simple page.
+        mime_type:
+          type: string
+          required: false
+        file_name:
+          type: string
+          required: false
       responses:
         200:
           body:
             application/json:
-              example: !include ../examples/saascms/page.json
-              displayName: صفحه جدید
-              description: آخرین به روز رسانی ایجاد شده در صفحه را به عنوان خروجی ایجاد می‌کند.
-        404:
-          description: جزئیات خطای ایجاد شده.
-          body:
+              displayName: محتوا به‌روزرسانی شد
+              description: اطلاعات و همچنین متن محتوا را به‌روزرسانی می‌کند و اطلاعات محتوا را پس از بروزرسانی برمی‌گرداند
+              example: !include ../examples/saascms/content.json
     delete:
-      displayName: حذف صفحه
-      description: صفحه و محتوی معادل با آن را حذف می‌کند.
       responses:
         200:
           body:
             application/json:
-              description: اخرین اصلاحات ایحاد شده.
-  PageContent:
-    displayName: محتوی صفحه
-    usage: نمایش صفحه را ایجاد می‌کند
-    description: متن اصلی هر صفحه را تعیین می‌کند. این متن ساختار خاصی ندارد و بسته به اینکه چه ابزاری برای نمایش استفاده می‌شود ساختار به خصوصی را خواهد داشت.
-    get:
-      displayName: گرفتن محتوی
-      body:
-        application/json:
-          displayName: محتوی
-          description: محتوی صفحه در بدنه جواب به صورت یک متن ساده قرار می‌گیرد.
-          example: !include ../examples/saascms/page-content.json
+              displayName: محتوای مرد نظر حذف شد
+              description: محتوای داده شده را حذف کرده و اطلاعات محتوای حذف شده را به صورت جیسون برمی‌گرداند
+  contentNew:
     post:
-      displayName: به روز کردن محتوی
-      description: کل محتوی رو با محتوای جدید جایگزین می‌کنه
-      body:
-        application/json:
-          displayName: محتوی
-          description: محتوی صفحه در بدنه جواب به صورت یک متن ساده قرار می‌گیرد.
-          example: !include ../examples/saascms/page-content.json
-      responses:
-        200:
-          description: صفحه مورد نظر به روز رسانی شده است
-        404:
-          description: صفحه مورد نظر وجود ندارد
-    delete:
-      displayName: حذف محتوی
-      description: کل محتوی را حذف می‌کنه
-      responses:
-        200:
-          description: محتوی با موفقیت حذف شده است
-        404:
-          description: صفحه مورد نظر موجود نیست
-  PageCollection:
-    get:
-      description: معمولا به عنوان نتایج جستجو استفاده می‌شود.
       queryParameters:
-        _px_q:
+        file:
+          type: object
+          required: false
+        title:
           type: string
           required: false
-        _px_p:
-          type: integer
-          required: false
-        _px_ps:
-          type: integer
-          required: false
-        _px_fk:
+        description:
           type: string
           required: false
-        _px_fv:
+        mime_type:
           type: string
           required: false
-        _px_sk:
+        file_name:
           type: string
           required: false
-        _px_so:
-          type: string
-          required: false
-  PageNew:
-    post:
-      headers:
-        Content-Type:
-          type: string
-          default: application/x-www-form-urlencoded
-          example: application/x-www-form-urlencoded
-      body:
-        application/x-www-form-urlencoded:
-          properties:
-            title:
-              type: string
-              required: false
-              displayName: عنوان صفحه
-              description: عنوان صفحه معمولا بالای آن نمایش داده می‌شود
-            subtitle:
-              type: string
-              required: false
-              displayName: زیر عنوان صفحه
-              description: زیر عنوان صفحه به صورت جزئی‌تر موضوع صفحه را تعیین می‌کند.
-            description:
-              type: string
-              required: false
-              displayName: توضیحات
-              description: یک خلاصه کوتا از کل صفحه را تعیین می‌کند.
       responses:
         200:
           body:
             application/json:
-              displayName: صفحه جدید
-              description: اطلاعات کلی صفحه جدید به عنوان نتیجه برگردانده می‌شود
-
-  Menu:
-    displayName: منو
-    usage: مدیریت منوها
-    description: منو در حقیقت یک نوع محتوی خاص است که به عنوان فهرستی درختی از عمل‌ها در نظر گرفته می شود. از انجا که این محتوی کاربرد زادی دارد آن را به صورت یک منبع مستقل در سیستم در نظر گرفته‌ایم.
+              displayName: محتوا ایجاد شد
+              description: |
+                محتوای جدید را ایجاد کرده و اطلاعات آن را به صورت جیسون برمی گرداند
+                در صورتی که فایل داده شود، mime_type و file_name از روی فایل استخراج می‌شود.
+                در صورتی که هم فایل و هم این دو خصوصیت داده شده باشد، بسته به پیاده‌سازی ممکن است این دو خصوصیت توسط سرور override شود. یا اینکه مقادیر موجود
+                در درخواست در نظر گرفته شود.
+              example: !include ../examples/saascms/content.json
+  contentList:
     get:
-      displayName: اطلاعات کلی
-      description: اطلاعات کلی به صورت یک شئی json است که شامل تمام اطلاعات مانند عنوان و تاریخ به روز رسانی است.
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: اطلاعات منو
-              description: ساختار اطلاعاتی منو
-              example: !include ../examples/saascms/menu.json
-    post:
-      displayName: به روز کردن
-      description: اطلاعات کلی را به روز می‌کند
-      headers:
-        Content-Type:
-          type: string
-          default: application/x-www-form-urlencoded
-          example: application/x-www-form-urlencoded
-      body:
-        application/x-www-form-urlencoded:
-          properties:
-            title:
-              type: string
-              required: false
-            description:
-              type: string
-              required: false
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: اطلاعات جدید
-    delete:
-      displayName: حذف
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: اخرین اطلاعات
-        404:
-          description: منو وجود نداشته است
-          body:
-            application/json:
-              displayName: خطای ایجاد شده
-  MenuContent:
-    get:
-      displayName: گرفتن محتوی
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: بدنه منو
-        400:
-          description: محتوی منو وجود ندارد
-          body:
-            application/json:
-              displayName: خطای ایجاد شده
-    post:
-      displayName: به روز کردن
-      body:
-        application/json:
-          displayName: بدنه جدید منو
-          example: !include ../examples/saascms/menu-content.json
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: محتوی جدید
-        400:
-          body:
-            application/json:
-              displayName: خطای ایجاد شده
-    delete:
-      displayName: حذف محتوی
-      responses:
-        200:
-          body:
-            application/json:
-              displayName: محتوی قدیمی
-  MenuCollection:
-    displayName: فهرست منو
-    get:
-      displayName: نتیجه جستجو
       queryParameters:
           _px_q:
             type: string
@@ -258,21 +101,128 @@ resourceTypes:
         200:
           body:
             application/json:
-              displayName: فهرست صفحه بندی شده منو
-  MenuNew:
+              displayName: فهرست محتوا
+              description: فهرستی از محتواهای موجود را به صورت لیست صفحه‌بندی شده در قالب جیسون برمی‌گرداند
+  contentDownload:
+    get:
+      displayName: دانلود محتوا
+      description: فایل مربوط به محتوا را برمی‌گرداند
     post:
-      displayName: ایجاد
-      headers:
-        Content-Type:
+      description: در این درخواست یا باید data ارسال شود یا فایل. در صورتی که هر دو ارسال شود فایل جایگزین محتوای قبلی می‌شود
+      queryParameters:
+        data:
+          type: object
+          required: false
+          description: محتوایی که باید در فایل مربوطه به این کانتنت جایگزین شود
+        file:
+          type: object
+          required: false
+          description: فایلی که باید جایگزین فایل مربوط به محتوای مورد نظر شود
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: محتوا ذخیره شد
+              description: داده باینری داده شده را در فایل مربوط به محتوا ذخیره می‌کند و ساختار محتوا را بهص روت جیسنو برمی گرداند
+
+  page:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName:
+              description:
+              example: !include ../examples/saascms/page.json
+    post:
+      queryParameters:
+        name:
           type: string
-          default: application/x-www-form-urlencoded
-          example: application/x-www-form-urlencoded
-      body:
-        application/x-www-form-urlencoded:
-          properties:
-            name:
-              type: string
-              required: false
-            description:
-              type: string
-              required: false
+          required: false
+          example: main
+        content:
+          type: integer
+          required: false
+          description: شناسه محتوایی که با صفحه ارتباط دارد
+      responses:
+        200:
+          body:
+            application/json:
+              displayName:
+              description:
+              example: !include ../examples/saascms/page.json
+    delete:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName:
+              description:
+              example: !include ../examples/saascms/page.json
+  pageNew:
+    post:
+      queryParameters:
+        name:
+          type: string
+          required: true
+          example: main
+        content:
+          type: integer
+          required: true
+          example: 1
+          description:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName:
+              description:
+              example: !include ../examples/saascms/page.json
+  pageList:
+    get:
+      queryParameters:
+          _px_q:
+            type: string
+            required: false
+          _px_p:
+            type: integer
+            required: false
+          _px_ps:
+            type: integer
+            required: false
+          _px_fk:
+            type: string
+            required: false
+          _px_fv:
+            type: string
+            required: false
+          _px_sk:
+            type: string
+            required: false
+          _px_so:
+            type: string
+            required: false
+      responses:
+        200:
+          body:
+            application/json:
+              displayName:
+              description:
+              example: !include ../examples/saascms/page-list.json
+
+  report:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: گزارش
+              description: گزارش با نوع تعیین شده را برمی‌گرداند
+  reportList:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: لیست گزارش‌ها
+              description: یک فهرست از تمام مدلهای گزارش گیری ارائه می‌کند

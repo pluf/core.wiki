@@ -1,24 +1,19 @@
 #%RAML 1.0 Library
-usage: یک ساختار کلی برای روزنامه‌های دیجیتال ایجاد می‌کند.
-displayName: روزنامه
-description: این کتابخونه ساختارهای مورد نیاز برای یک روزنامه دیجیتال رو ارائه می‌کنه.
-types:
-  Follower:
-    type: object
-    properties:
-      type: string
-      address: string
+displayName: مدیریت محتوی
+usage: مدیریت محتوی و سایت‌هایی با ساختار پویا
+description: این بسته برای مدیریت محتوی ایجاد شده است. منابعی که در این بسته ارائه شده برای ایجاد یک سایت پویا کاربرد دارد از این رو می‌توان در توسعه سایت‌های پویا نیز از این بسته استفاده کرد.
 resourceTypes:
-  Follower:
-    description: یه آدرس رو تعیین  می‌که که در صورتی که یه پیام جدید در روزنامه ایجاد شد براش ارسال بشه.
-    displayName: دنبالگر
+  followerNew:
     post:
       queryParameters:
-        type:
+        email:
           type: string
-          example: email
-          displayName: نوع دنبال کننده
-        address:
-          type: string
-          example: mostafa.barmshory@dpq.co.ir
-          displayName: آدرس دنبال کننده
+          required: true
+          example: example@digidoki.com
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: دنبال‌کننده جدید
+              description: یک دنبال‌کننده جدید را ایجاد کرده و اطلاعات آنرا به صورت جیسون برمی‌گرداند
+              example: !include ../examples/newspaper/follower.json
