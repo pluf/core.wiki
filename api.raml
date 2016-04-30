@@ -27,6 +27,7 @@ uses:
   security: !include libraries/security.raml
   cms: !include libraries/cms.raml
   newspaper: !include libraries/newspaper.raml
+  saas: !include libraries/saas.raml
 
 resourceTypes:
   Module: !include resourceTypes/module.raml
@@ -125,6 +126,11 @@ traits:
   /new:
   /curent:
   /{id}:
+    displayName: دسترسی به ملک
+    description: دسترسی به اطلاعات یک ملک را برای کاربران ممکن می‌کند.
+    /spa:
+      /find:
+      /{id}:
 
   /{group}/find:
   /{group}/{id}:
@@ -141,10 +147,36 @@ traits:
       /download:
 
   /spa:
+    displayName: برنامه‌های کاربردی
+    description: مدیریت و کار با تمام برنامه‌های کاربردی در این منبع قرار گرفته است.
+    /find:
+      type: saas.spaList
+      displayName: جستجوی نرم‌افزارها
+      description: تمام نرم‌افزارهایی که در سیستم نصب شده است را جستجو کرده و آنها را به صورت یک فهرست نمایش داده می‌شود.
+    /new:
+      type: saas.spaNew
+      displayName: ایجاد یک نرم افزار
+      description: یک نرم افزار جدید را در سیستم ایجاد می‌کند. این کار با استفاده از لود کردن مت یک نرم افزار انجام می‌شود.
+    /update:
+      displayName: به روز کردن نرم‌افزار
+      description: تمام نرم‌افزارهایی که در مسیرهای پروژه قرار دارد را کشف و همه آنها را به روز می‌کند.
+      post:
+        description: این فراخوانی تمام نرم افزارها را به روز می‌کند
     /{id}:
-    /detail:
-
-
+      type: saas.spa
+      displayName: دسترسی به نرم افزار
+      description: اطلاعات یک نرم افزار را در اختیار کاربران قرار می‌دهد.
+      /refresh:
+        displayName: به روز کردن
+        description: اطلاعات نرم افزار را بر اساس بسته به روز می‌کند.
+      /package:
+        type: saas.spaPackage
+        displayName: اطلاعات بسته نصب شده
+        description: این منبع دسترسی به ریز اطلاعات یک نرم افزار را فراهم می‌کند.
+      /appcache:
+        type: saas.spaAppcache
+        displayName: کش یک نرم افزار
+        description: فهرست منابع برای کش شدن را تعیین می‌کند این فهرست منابع بر اساس تنظیم‌های نرم افزرا تعین می‌شود.
 ################################################################################
 #                                   SaaS KM                                    #
 ################################################################################
