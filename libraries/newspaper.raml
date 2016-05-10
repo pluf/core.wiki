@@ -3,6 +3,44 @@ displayName: مدیریت محتوی
 usage: مدیریت محتوی و سایت‌هایی با ساختار پویا
 description: این بسته برای مدیریت محتوی ایجاد شده است. منابعی که در این بسته ارائه شده برای ایجاد یک سایت پویا کاربرد دارد از این رو می‌توان در توسعه سایت‌های پویا نیز از این بسته استفاده کرد.
 resourceTypes:
+  follower:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اطلاعات دنبال‌کننده
+              description:
+              example: !include ../examples/newspaper/follower.json
+        404:
+          body:
+            application/json:
+              displayName: دنبال‌کننده یافت نشد
+              description: خطا پیدا شدن دنبال‌کننده به صورت جیسون ارسال می‌شود.
+    post:
+      queryParameters:
+        address:
+          type: string
+          required: true
+          example: 09171234567 or example@dpq.co.ir
+        type:
+          type: string
+          required: true
+          example: phone/email
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: اطلاعات دنبال‌کننده به روز شد
+              description: اطلاعات دنبال‌کننده را به روز کرده و اطلاعات جدید را برمی‌گرداند
+              example: !include ../examples/newspaper/follower.json
+    delete:
+      responses:
+        200:
+          body:
+            application/json:
+              displayName: دنبال کننده حذف شد
+              description: دنبال‌کننده تعیین شده را حذف کرده و اطلاعات دنبال کننده حذف شده را به صورت جیسون برمی‌گرداند
   followerNew:
     post:
       queryParameters:
