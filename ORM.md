@@ -74,15 +74,55 @@ Here is a presentation of how you should define a model extending Pluf_Model.
 	    }
 	} 
 
-The definition of the fields is an associative array with the key being the name of the field and the value being another associative array of parameters. The most important parameters are:
+The definition of the fields is an associative array with the key being the name of the field and the value being another associative array of parameters. 
 
-    type : The type of field. If it is a string, integer etc. It is the only needed parameter.
-    blank : A boolean value to know if the field can be empty or not.
-    size : For the Varchar fields, this is the maximum allowed size.
-    verbose : The long name of the field. Used by the Pluf_Paginator class and others.
-    help_text : A text to explain the field. It is displayed in the automatically generated forms.
+## پارامترها
 
-Each type of field has different extra parameters.
+پارامترهایی که برای تعریف یک خصوصیت از مدل داده‌ای به کار گرفته می‌شوند عبارتند از:
+
+* type
+* blank
+* size
+* verbose
+* help_test
+* default
+* choices
+* editable
+
+### type 
+
+The type of field. If it is a string, integer etc. It is the only needed parameter.
+
+### blank 
+
+A boolean value to know if the field can be empty or not.
+
+### size
+
+For the Varchar fields, this is the maximum allowed size.
+
+### verbose
+
+The long name of the field. Used by the Pluf_Paginator class and others.
+
+### help_text
+
+A text to explain the field. It is displayed in the automatically generated forms.
+
+### default
+
+مقدار پیش فرض برای یک فیلد را تعیین می‌کند.
+
+### choices
+
+مقادیر قابل انتخاب برای یک فیلد را تعیین می‌کند.
+
+### editable
+
+قابلیت ویرایش این خصوصیت توسط کاربر را تعیین می‌کند. در صورتی که این مقدار نادرستی باشد، فرم‌های ایجاد شده از مدل داده‌ای شامل این فیلد نخواهد بود.
+
+
+## استفاده از مدل داده‌ای
 
 Now you can use this model the following way:
 
