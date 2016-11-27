@@ -32,10 +32,3 @@
          {while $condition}
              ....
          {/while}
-
-# foreach
-
-
-         {foreach array_expression as $value}
-             ....
-         {/while}
