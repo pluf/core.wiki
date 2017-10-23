@@ -1,3 +1,5 @@
+Pluf is a fast PHP framework with a minimal foot print. It is fully designed to support REST API and a many plugins and extensions. 
+
 پیلاف یک سکوی ساده و کوچک برای توسعه سیستم‌های ابری است. هدف اصلی توسعه این سکو را می‌توان پیاده سازی قراردادهای سین در نظر گرفته. از جمله امکاناتی که در این سکو ارائه شده میتوان به موارد زیر اشاره کرد:
  
 - مدل دادهای نمایش و الگو
